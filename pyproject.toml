@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autoreport"
+version = "0.1.0"
+description = "Automated Report and Analytics Generator"
+requires-python = ">=3.11"
+dependencies = [
+    "typer",
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "seaborn",
+    "plotly",
+    "reportlab",
+    "jinja2",
+    "pyyaml",
+    "apscheduler"
+]
+
+[project.optional-dependencies]
+excel = ["openpyxl"]
+dev = ["pytest", "pytest-cov"]
+
+[project.scripts]
+autoreport = "autoreport.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
