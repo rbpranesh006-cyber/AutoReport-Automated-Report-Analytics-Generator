@@ -1,0 +1,26 @@
+﻿[
+  {
+    "Date": "2026-01-01",
+    "Product": "Laptop",
+    "Category": "Electronics",
+    "Quantity": 2,
+    "Unit_Price": 45000,
+    "Region": "Chennai"
+  },
+  {
+    "Date": "2026-01-02",
+    "Product": "Mouse",
+    "Category": "Accessories",
+    "Quantity": 5,
+    "Unit_Price": 500,
+    "Region": "Coimbatore"
+  },
+  {
+    "Date": "2026-01-03",
+    "Product": "Keyboard",
+    "Category": "Accessories",
+    "Quantity": 3,
+    "Unit_Price": 1200,
+    "Region": "Erode"
+  }
+]
