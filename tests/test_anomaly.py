@@ -51,3 +51,63 @@ def test_missing_column():
 
     with pytest.raises(ValueError):
         detect_anomalies(df, "revenue")
+def test_detect_anomaly_using_zscore():
+    df = pd.DataFrame({
+        "sales": [
+            10, 12, 11, 13, 12,
+            14, 15, 11, 13, 12,
+            10, 14, 13, 12, 11,
+            15, 10, 13, 12, 1000
+        ]
+    })
+
+    result = detect_anomalies(
+        df,
+        "sales",
+        method="zscore",
+    )
+
+    assert result["is_anomaly"].iloc[-1] == True
+    assert result["is_anomaly"].iloc[0] == False
+
+
+def test_invalid_anomaly_method():
+    df = pd.DataFrame({
+        "sales": [10, 20, 30, 40]
+    })
+
+    with pytest.raises(ValueError):
+        detect_anomalies(
+            df,
+            "sales",
+            method="invalid",
+        )
+        
+def test_zscore_with_constant_values():
+    df = pd.DataFrame({
+        "sales": [10, 10, 10, 10, 10]
+    })
+
+    result = detect_anomalies(
+        df,
+        "sales",
+        method="zscore",
+    )
+
+    assert (result["z_score"] == 0.0).all()
+    assert not result["is_anomaly"].any()
+
+
+@pytest.mark.parametrize("threshold", [0, float("nan"), float("inf")])
+def test_invalid_zscore_threshold(threshold):
+    df = pd.DataFrame({
+        "sales": [10, 20, 30, 40, 50]
+    })
+
+    with pytest.raises(ValueError):
+        detect_anomalies(
+            df,
+            "sales",
+            method="zscore",
+            threshold=threshold,
+        )
