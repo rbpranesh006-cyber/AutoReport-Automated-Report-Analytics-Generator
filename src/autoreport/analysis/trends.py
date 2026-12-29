@@ -62,4 +62,8 @@ def trend_analysis(
 
     result["change"] = result["total"].diff()
 
+    result["moving_average"] = result["total"].rolling(window=3).mean()
+    result["growth_rate"] = result["total"].pct_change(fill_method=None) * 100
+
     return result
+
